@@ -1,23 +1,24 @@
 Norwegian (Bokmål and Nynorsk) spelling dictionaries for LibreOffice
 ====================================================================
 
-Version 3.0
+Version 3.1
 Maintainer: Lars Bungum
 
 This package updates the bundled Norwegian dictionaries (dict-no).
 It replaces the Hunspell word lists for Norwegian Bokmål (nb-NO) and
-Norwegian Nynorsk (nn-NO). Affix files are the existing spell-norwegian
-affixes, recoded to UTF-8. Hyphenation patterns and thesauri are
-unchanged from the previous dict-no package.
+Norwegian Nynorsk (nn-NO). The word lists preserve lemmas and Hunspell
+affix flags, so they are used with the original spell-norwegian affix
+files unchanged. Hyphenation patterns and thesauri are unchanged from
+the previous dict-no package.
 
 
 Spell-check word lists
 ----------------------
 
-nb_NO.dic  708615 words  (Norwegian Bokmål)
-nn_NO.dic  540664 words  (Norwegian Nynorsk)
+nb_NO.dic  400421 entries  (Norwegian Bokmål, lemmas + flags)
+nn_NO.dic  297880 entries  (Norwegian Nynorsk, lemmas + flags)
 
-Encoding: UTF-8 (SET UTF-8 in the corresponding .aff files).
+Encoding: ISO-8859-1, matching the original affix files (SET ISO8859-1).
 
 
 Sources and licences
@@ -26,8 +27,9 @@ Sources and licences
 1. Ordbanken (Nasjonalbiblioteket)
 
    The morphological database Ordbanken was downloaded from
-   Nasjonalbiblioteket / Språkbanken. Full-form lists were taken out
-   of that download and used as the bulk of the spelling word lists.
+   Nasjonalbiblioteket / Språkbanken. Lemma entries and affix flags
+   were taken out of that download and used as the bulk of the
+   spelling word lists.
 
    Licence: CC BY 4.0 — free use with attribution to
    Nasjonalbiblioteket.
@@ -72,9 +74,11 @@ Sources and licences
 
 4. Full-form generation
 
-   Full-form lists for the new lemmas were created according to
-   Ordbanken’s own code / inflection machinery, so that inflected
-   forms follow the same patterns as the rest of the dictionary.
+   The dictionaries keep Ordbanken lemmas with Hunspell flags instead
+   of expanding every inflected form in the .dic file. Inflected
+   forms are produced at check time by the original affix files.
+   Flag assignment follows Ordbanken’s own code / inflection
+   machinery.
 
 
 Affix files, hyphenation, and thesaurus
@@ -88,13 +92,13 @@ package.
   https://alioth.debian.org/projects/spell-norwegian/
   Licence: GNU GPL version 2 (see COPYING)
 
-The affix files in this update differ from upstream only by encoding:
-SET ISO8859-1 was changed to SET UTF-8, and the files were recoded
-from ISO-8859-1 to UTF-8 so they match the UTF-8 .dic files.
+The affix files are the upstream originals (SET ISO8859-1). They are
+not recoded. The .dic files are stored in the same encoding so that
+the flag letters match the affix file.
 
 
-File layout (matches dictionaries/no in dictionaries.git)
----------------------------------------------------------
+File layout (matches no/ in dictionaries.git)
+---------------------------------------------
 
   nb_NO.aff / nb_NO.dic     Hunspell, locale nb-NO
   nn_NO.aff / nn_NO.dic     Hunspell, locale nn-NO
@@ -118,4 +122,4 @@ Attribution summary
   Språkrådet — «årets ord» (manually collected from public pages)
   The spell-norwegian project — affix files, hyphenation, thesaurus
       (GNU GPL v2)
-  Lars Bungum — merging, full-form generation, UTF-8 packaging
+  Lars Bungum — merging, lemma/flag packaging
